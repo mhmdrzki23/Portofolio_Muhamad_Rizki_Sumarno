@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Muhamad Rizki Sumarno — Portofolio</title>
+<meta name="description" content="Portofolio Muhamad Rizki Sumarno, frontend developer yang fokus pada antarmuka yang cepat, jelas, dan mudah diakses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('tema')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
+<style>
+/* ===== TOKEN WARNA & TIPOGRAFI ===== */
+:root{--paper:#EDF0F2;--surf:#F7F9FA;--ink:#0E1620;--mute:#55616D;--line:#C9D0D7;--acc:#2F4BFF;--on-acc:#fff;
+--display:"Bricolage Grotesque",system-ui,sans-serif;--text:"Newsreader",Georgia,serif}
+[data-theme=dark]{--paper:#12151F;--surf:#1A1F2C;--ink:#E8EAF0;--mute:#A0A8B8;--line:#2A3040;--acc:#8DA0FF;--on-acc:#12151F}
+
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 1.1875rem/1.65 var(--text);transition:background-color .3s,color .3s}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+section[id]{scroll-margin-top:68px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.skip{position:absolute;left:12px;top:-60px;background:var(--acc);color:var(--on-acc);padding:8px 14px;border-radius:8px;z-index:60;font-family:var(--display)}
+.skip:focus{top:12px}
+
+/* ===== NAVBAR ===== */
+.top{position:fixed;inset:0 0 auto;z-index:40;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:background-color .3s}
+.bar{display:flex;align-items:center;gap:20px;height:64px}
+.brand{font:800 1.2rem var(--display);letter-spacing:-.02em;text-decoration:none;margin-right:auto;transition:color .25s,text-shadow .25s}
+.brand:hover{color:var(--acc);text-shadow:0 0 14px color-mix(in srgb,var(--acc) 55%,transparent)}
+#nav{display:flex;gap:6px}
+#nav a{font:500 .98rem var(--display);text-decoration:none;padding:8px 12px;border-radius:999px;color:var(--mute);transition:color .25s,background-color .25s,text-shadow .25s,box-shadow .25s}
+#nav a[aria-current=true]{color:var(--ink);background:var(--surf)}
+#nav a:hover{color:var(--acc);background:var(--surf);text-shadow:0 0 12px color-mix(in srgb,var(--acc) 65%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--acc) 22%,transparent)}
+.tools{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 1rem var(--display);padding:13px 22px;border-radius:999px;border:1.5px solid var(--ink);background:none;color:var(--ink);text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.btn.pri:hover{filter:brightness(1.08);background:var(--acc);color:var(--on-acc)}
+.btn.sm{padding:9px 16px;font-size:.92rem}
+.mode svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+[data-theme=light] .mode .sun,[data-theme=dark] .mode .moon{display:none}
+.menu{display:none}
+
+/* ===== HERO ===== */
+#beranda{padding:clamp(120px,15vw,190px) 0 clamp(64px,9vw,120px)}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,6vw,88px);align-items:end}
+.hero>div>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero>div>:nth-child(2){animation-delay:.08s}.hero>div>:nth-child(3){animation-delay:.16s}.hero>div>:nth-child(4){animation-delay:.24s}
+.hero>.pic{animation:rise .9s .2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.avail{display:inline-flex;align-items:center;gap:10px;font:500 .98rem/1.3 var(--display);padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surf)}
+.avail i{width:9px;height:9px;border-radius:50%;background:#1FB66B;flex:none;animation:ping 2.2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #1fb66b88}80%,100%{box-shadow:0 0 0 10px #1fb66b00}}
+h1{font:800 clamp(2.5rem,6.2vw,5.4rem)/1.02 var(--display);letter-spacing:-.04em;margin:26px 0 24px;text-wrap:balance}
+.lead{font-size:clamp(1.2rem,2vw,1.45rem);line-height:1.5;color:var(--mute);max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.pic{position:relative;aspect-ratio:1;max-width:420px;width:100%;justify-self:end}
+.pic .ring{position:absolute;inset:0;border:1.5px solid var(--acc);border-radius:50%;transform:translate(5%,4%)}
+.pic .face{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 30% 25%,var(--acc),transparent 70%),var(--surf);display:grid;place-items:center;font:800 clamp(4rem,9vw,7rem) var(--display);letter-spacing:-.05em;color:var(--on-acc)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic small{position:absolute;left:-6px;bottom:6%;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:500 .9rem var(--display)}
+
+/* ===== BAGIAN UMUM ===== */
+.sec{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,6vw,88px)}
+h2{font:800 clamp(2rem,4.2vw,3.2rem)/1.05 var(--display);letter-spacing:-.035em;position:sticky;top:92px;align-self:start}
+h3{font:700 clamp(1.4rem,2.4vw,1.9rem)/1.15 var(--display);letter-spacing:-.02em}
+.sub{color:var(--mute);margin-top:12px;font-size:1.05rem;max-width:16em;position:sticky;top:150px}
+a.ln,button.ln{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:4px;font-family:var(--display);font-weight:500;background:none;border:0;padding:0;color:inherit;font-size:inherit;cursor:pointer}
+a.ln:hover,button.ln:hover{color:var(--acc)}
+
+/* ===== KARYA ===== */
+.case+.case{margin-top:clamp(56px,8vw,96px);padding-top:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
+.shot{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surf);aspect-ratio:16/10;position:relative;margin-bottom:28px;text-decoration:none}
+.shot .chrome{height:30px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 12px}
+.shot .chrome i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.shot .canvas{position:absolute;inset:30px 0 0}
+.shot .canvas b{position:absolute;border-radius:6px;background:var(--line)}
+.shot .canvas b.a{background:var(--acc)}
+.shot>img{position:absolute;inset:30px 0 0;width:100%;height:calc(100% - 30px);object-fit:cover}
+.facts{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:14px 24px;margin:20px 0 26px}
+.facts dt{font:700 .98rem/1.7 var(--display)}
+.facts dd{max-width:36em}
+.facts dd.hasil{border-left:3px solid var(--acc);padding-left:14px;font-weight:500}
+.links{display:flex;gap:22px;flex-wrap:wrap}
+
+/* ===== TENTANG ===== */
+.story p{font-size:clamp(1.25rem,2.1vw,1.5rem);line-height:1.5;max-width:30em}
+.story p+p{margin-top:1em;color:var(--mute);font-size:1.15rem}
+.skills{margin-top:48px;border-top:1px solid var(--line)}
+.skills div{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.skills dt{font:700 1rem/1.7 var(--display)}
+.svc{margin-top:48px}
+.svc h3{margin-bottom:6px}
+.svc ul{list-style:none;padding:0}
+.svc li{padding:16px 0;border-bottom:1px solid var(--line)}
+.svc li b{font:700 1.08rem var(--display)}
+.svc li span{display:block;color:var(--mute);max-width:34em}
+
+/* ===== SERTIFIKASI & CATATAN ===== */
+.rows{list-style:none;padding:0;border-top:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 28px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rows b{font:700 1.2rem/1.3 var(--display)}
+.rows .m{color:var(--mute)}
+.rows .r{text-align:right;white-space:nowrap}
+.notes li{display:block}
+.notes p{color:var(--mute);margin:8px 0 12px;max-width:34em}
+.notes time{font:500 .9rem var(--display);color:var(--mute)}
+
+/* ===== MODAL / POP-UP SERTIFIKAT ===== */
+dialog.cert-modal{border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);padding:0;max-width:860px;width:calc(100% - 32px);margin:auto;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+dialog.cert-modal::backdrop{background:rgba(10,14,22,.72);backdrop-filter:blur(6px)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-bottom:1px solid var(--line);background:var(--surf)}
+.modal-head h3{font:700 1.15rem var(--display);margin:0}
+.modal-head p{font:500 .9rem var(--display);color:var(--mute)}
+.modal-close{font:700 .95rem var(--display);padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:.2s}
+.modal-close:hover{border-color:var(--acc);color:var(--acc)}
+.modal-body{padding:20px;display:grid;place-items:center;background:var(--paper);max-height:76vh;overflow:auto}
+.modal-body img{border-radius:10px;border:1px solid var(--line);max-height:68vh;width:auto;object-fit:contain}
+.modal-body iframe{width:100%;height:68vh;border:1px solid var(--line);border-radius:10px;background:#fff}
+.modal-empty{text-align:center;padding:48px 20px;font-family:var(--display);color:var(--mute)}
+.modal-empty strong{display:block;color:var(--ink);font-size:1.1rem;margin-bottom:6px}
+.modal-foot{display:flex;justify-content:flex-end;gap:12px;padding:14px 22px;border-top:1px solid var(--line);background:var(--surf)}
+
+/* ===== KONTAK ===== */
+.big{font:700 clamp(1.5rem,3vw,2.2rem)/1.25 var(--display);letter-spacing:-.02em;max-width:20em}
+.mail{margin:28px 0 24px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;width:100%;text-align:left;font:700 clamp(1.3rem,3.2vw,2.4rem) var(--display);letter-spacing:-.02em;padding:22px 0;background:none;color:var(--ink);border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;word-break:break-all}
+.mail span{font:500 .95rem var(--display);padding:7px 14px;border-radius:999px;background:var(--acc);color:var(--on-acc);letter-spacing:0}
+.mail:hover{color:var(--acc)}
+
+.direct-contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:36px}
+.contact-card{display:flex;flex-direction:column;gap:4px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surf);text-decoration:none;transition:border-color .2s,transform .2s}
+.contact-card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.contact-card small{font:500 .85rem var(--display);color:var(--mute)}
+.contact-card strong{font:700 1.05rem var(--display);color:var(--ink)}
+.contact-card:hover strong{color:var(--acc)}
+
+form{display:grid;gap:14px;max-width:520px}
+label{font:700 .95rem var(--display);display:grid;gap:6px}
+input,textarea{font:inherit;font-size:1.05rem;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--surf);color:var(--ink);width:100%}
+input:focus,textarea:focus{border-color:var(--acc);outline:none}
+form .btn{justify-self:start}
+footer{border-top:1px solid var(--line);padding:40px 0 48px;font:500 .98rem var(--display)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between}
+footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 20px}
+footer a{text-decoration:none;color:var(--mute)}footer a:hover{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:999px;font:500 1rem var(--display);transition:.25s;pointer-events:none;z-index:70}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== RESPONSIF ===== */
+@media(max-width:860px){
+ .menu{display:inline-flex}
+ #nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--paper);padding:10px 20px 20px;border-bottom:1px solid var(--line)}
+ #nav.open{display:flex}
+ #nav a{font-size:1.1rem;padding:12px}
+ .tools .hide-s{display:none}
+ .hero,.split{grid-template-columns:minmax(0,1fr)}
+ .pic{justify-self:start;max-width:300px;order:-1}
+ h2,.sub{position:static}
+ .facts,.skills div{grid-template-columns:minmax(0,1fr);gap:2px}
+ .facts dd{margin-bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#karya">Lewati ke konten</a>
+
+<header class="top"><div class="wrap bar">
+ <a class="brand" href="#beranda" id="brand"></a>
+ <nav id="nav" aria-label="Navigasi utama">
+  <a href="#beranda">Beranda</a><a href="#karya">Karya</a><a href="#tentang">Tentang</a><a href="#sertifikasi">Sertifikasi</a><a href="#kontak">Kontak</a>
+ </nav>
+ <div class="tools">
+  <button class="btn sm mode" id="mode" type="button">
+   <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+   <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+   <span id="modeLbl">Mode gelap</span>
+  </button>
+  <a class="btn sm pri hide-s" href="#kontak">Hubungi saya</a>
+  <button class="btn sm menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+ </div>
+</div></header>
+
+<main id="main">
+ <section id="beranda"><div class="wrap hero">
+  <div>
+   <p class="avail"><i aria-hidden="true"></i><span id="status"></span></p>
+   <h1 id="headline"></h1>
+   <p class="lead" id="sub"></p>
+   <div class="cta">
+    <a class="btn pri" href="#karya">Lihat karya</a>
+    <a class="btn" id="cv" href="#" download>Unduh CV</a>
+   </div>
+  </div>
+  <div class="pic"><span class="ring"></span><div class="face" id="face"></div><small id="lokasi"></small></div>
+ </div></section>
+
+ <section id="karya" class="sec"><div class="wrap split">
+  <div><h2>Karya</h2><p class="sub">Beberapa proyek pilihan, dengan cerita di balik keputusannya.</p></div>
+  <div id="karyaList"></div>
+ </div></section>
+
+ <section id="tentang" class="sec"><div class="wrap split">
+  <h2>Tentang</h2>
+  <div>
+   <div class="story" id="story"></div>
+   <dl class="skills" id="skills"></dl>
+   <div class="svc"><h3>Layanan freelance</h3><ul id="layanan"></ul></div>
+  </div>
+ </div></section>
+
+ <section id="sertifikasi" class="sec"><div class="wrap split">
+  <div><h2>Sertifikasi</h2><p class="sub">Belajar yang bisa diverifikasi. Klik untuk melihat sertifikat.</p></div>
+  <ul class="rows" id="certs"></ul>
+ </div></section>
+
+ <section id="catatan" class="sec"><div class="wrap split">
+  <div><h2>Catatan</h2><p class="sub">Hal yang saya pelajari di tengah pekerjaan.</p></div>
+  <ul class="rows notes" id="notes"></ul>
+ </div></section>
+
+ <section id="kontak" class="sec"><div class="wrap split">
+  <h2>Kontak</h2>
+  <div>
+   <p class="big">Punya proyek atau lowongan yang cocok? Ceritakan singkat, saya balas dalam 1–2 hari kerja.</p>
+   <button class="mail" id="copy" type="button" aria-label="Salin alamat email"><em id="emailTxt" style="font-style:normal"></em><span>Salin email</span></button>
+   
+   <!-- Info Kontak Langsung (WA, IG, TikTok) -->
+   <div class="direct-contacts" id="kontakLangsung"></div>
+
+   <form id="form">
+    <label>Nama<input name="nama" required autocomplete="name"></label>
+    <label>Pesan<textarea name="pesan" rows="4" required></textarea></label>
+    <button class="btn pri" type="submit">Kirim lewat email</button>
+   </form>
+  </div>
+ </div></section>
+</main>
+
+<footer><div class="wrap">
+ <p id="copyr"></p>
+ <ul id="sosial" aria-label="Media sosial"></ul>
+ <ul aria-label="Navigasi cepat"><li><a href="#beranda">Beranda</a></li><li><a href="#karya">Karya</a></li><li><a href="#tentang">Tentang</a></li><li><a href="#sertifikasi">Sertifikasi</a></li><li><a href="#kontak">Kontak</a></li></ul>
+</div></footer>
+
+<!-- POP-UP PREVIEW SERTIFIKAT -->
+<dialog class="cert-modal" id="certModal" aria-labelledby="modalTitle">
+ <div class="modal-head">
+  <div>
+   <h3 id="modalTitle">Nama Sertifikat</h3>
+   <p id="modalSub">Penerbit • Tahun</p>
+  </div>
+  <button class="modal-close" id="closeModal" type="button">Tutup ✕</button>
+ </div>
+ <div class="modal-body" id="modalBody"></div>
+ <div class="modal-foot" id="modalFoot"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   ISI DATA DI SINI — semua teks halaman dibaca dari objek CONFIG ini.
+   ===================================================================== */
+const CONFIG = {
+  nama: "Muhamad Rizki Sumarno",
+  inisial: "Rizki",
+  foto: "My foto.jpeg",
+  lokasi: "Tangerang, WIB",
+  email: "muhamadrizkisumarno38@gmail.com",
+  cv: "cv-muhamad-rizki-sumarno.pdf",
+  status: "Terbuka untuk kerja penuh waktu & proyek freelance mulai bulan depan",
+  headline: "Saya Rizki, frontend developer yang membuat produk digital terasa mudah dipakai.",
+  sub: "Tiga tahun membangun antarmuka web yang cepat, rapi, dan ramah semua pengguna, dari ide di Figma sampai rilis di produksi.",
+
+  kontakLangsung: [
+    { platform: "WhatsApp",  info: "+62 812-9249-2845", url: "https://wa.me/6281292492845" },
+    { platform: "Instagram", info: "@rizki.dev_",       url: "https://instagram.com/rizki.dev_" },
+    { platform: "TikTok",    info: "@kiieuphoriaa23",   url: "https://tiktok.com/@kiieuphoriaa23" }
+  ],
+
+  tentang: [
+    "Saya mulai dari desain grafis, lalu jatuh cinta pada sisi teknis: bagaimana sebuah tombol bisa terasa tepat karena kodenya benar. Sekarang saya bekerja di antara desainer dan engineer.",
+    "Cara kerja saya sederhana: pahami masalah pengguna dulu, rilis versi kecil lebih awal, lalu ukur. Saya senang dokumentasi yang jelas dan komunikasi yang tidak bertele-tele."
+  ],
+  keahlian: [
+    {grup: "Pengembangan", isi: "HTML, CSS, JavaScript, TypeScript, React, Next.js"},
+    {grup: "Desain",       isi: "Figma, sistem desain, prototyping, riset pengguna ringan"},
+    {grup: "Kualitas",     isi: "Aksesibilitas (WCAG), performa web, pengujian dengan Playwright"},
+    {grup: "Cara kerja",   isi: "Agile, code review, dokumentasi, kolaborasi lintas tim"}
+  ],
+  layanan: [
+    {t: "Landing page & situs profil",  d: "Cepat dimuat, mudah dikelola, siap SEO dasar."},
+    {t: "Dashboard & aplikasi web",     d: "Antarmuka data yang jelas untuk tim operasional."},
+    {t: "Audit UI & aksesibilitas",     d: "Temuan terprioritas beserta rekomendasi perbaikan."}
+  ],
+
+  karya: [
+    {judul: "Aplikasi Pemesanan Klinik",
+     peran: "Frontend Developer & desainer UI", tools: "React, TypeScript, Figma, Playwright",
+     tantangan: "Pasien kesulitan membuat janji; 40% pemesanan berhenti di tengah alur.",
+     solusi: "Alur pemesanan dipangkas dari 6 ke 3 langkah, dengan pilihan jadwal yang jelas dan validasi langsung.",
+     hasil: "Pemesanan selesai naik dari 60% ke 83% dalam dua bulan.",
+     detail: "#", demo: "#", gambar: "",
+     blok: [[6,10,40,8,1],[6,24,88,10],[6,40,42,38],[52,40,42,38],[6,84,30,8,1]]},
+    {judul: "Dasbor Analitik Penjualan",
+     peran: "Frontend Developer", tools: "Next.js, D3, Tailwind CSS",
+     tantangan: "Tim sales membuka lima spreadsheet berbeda untuk melihat performa harian.",
+     solusi: "Satu dasbor dengan filter tersimpan, grafik yang bisa dibaca tanpa legenda panjang, dan ekspor sekali klik.",
+     hasil: "Waktu menyusun laporan mingguan turun dari 3 jam menjadi 15 menit.",
+     detail: "#", demo: "#", gambar: "",
+     blok: [[6,10,26,22,1],[37,10,26,22],[68,10,26,22],[6,38,88,50],[6,92,50,5]]},
+    {judul: "Redesain Situs UMKM Kopi",
+     peran: "Desainer & developer (freelance)", tools: "Figma, Astro, CSS",
+     tantangan: "Situs lama lambat di HP dan pelanggan tidak menemukan cara memesan.",
+     solusi: "Halaman ringan dengan gambar teroptimasi dan tombol pesan lewat WhatsApp di setiap bagian.",
+     hasil: "Skor performa mobile naik dari 38 ke 94, pesanan online naik 2 kali lipat.",
+     detail: "#", demo: "#", gambar: "",
+     blok: [[6,10,88,34,1],[6,50,28,40],[36,50,28,40],[66,50,28,40]]}
+  ],
+
+  /* 5 SLOT SERTIFIKAT — taruh file .jpg/.png/.pdf sejajar index.html */
+  sertifikasi: [
+    {
+      nama: "Market Outlook 2027",
+      penerbit: "CSA Community",
+      tahun: "2026",
+      file: "Certificate Market Outlook 2027.jpeg",
+      url: ""
+    },
+    {
+      nama: "Panitia PKKMB 2026",
+      penerbit: "Universitas Cendekia abditama",
+      tahun: "2026",
+      file: "Panitia PKKMB 2026.jpeg",
+      url: "#"
+    },
+    {
+      nama: "Sekolah Pasar Modal",
+      penerbit: "IDX Islamic",
+      tahun: "2026",
+      file: "Setifikat SPMS.jpeg",
+      url: ""
+    },
+    {
+      nama: "Belajar Dasar AI",
+      penerbit: "Dicoding Indonesia",
+      tahun: "2025",
+      file: "sertifikat-4.jpg",
+      url: "https://www.dicoding.com/certificates/1RXYQW43KZVM"
+    },
+    {
+      nama: "Code Generation and Optimization Using IBM Granit",
+      penerbit: "IBM",
+      tahun: "2025",
+      file: "sertifikat-5.pdf",
+      url: "https://www.credly.com/badges/d64ce6b9-3d1e-4155-b1e4-c3ad4470b5c5/linked_in_profile"
+    }
+  ],
+
+  catatan: [
+    {judul: "Mengapa saya berhenti memakai modal untuk segalanya", isi: "Catatan tentang kapan dialog membantu pengguna dan kapan hanya memindahkan beban ke mereka.", tgl: "Mei 2026", url: "#"},
+    {judul: "Mengukur performa sebelum mengoptimasi", isi: "Tiga metrik yang saya cek lebih dulu, dan satu optimasi populer yang ternyata tidak perlu.", tgl: "Maret 2026", url: "#"},
+    {judul: "Pelajaran dari audit aksesibilitas pertama", isi: "Sebagian besar masalah ternyata ada pada label dan urutan fokus, bukan hal yang rumit.", tgl: "Januari 2026", url: "#"}
+  ],
+
+  sosial: [
+    {nama: "WhatsApp", url: "https://wa.me/6281292492845"},
+    {nama: "Instagram", url: "https://instagram.com/rizki.dev_"},
+    {nama: "TikTok", url: "https://tiktok.com/@kiieuphoriaa23"}
+  ]
+};
+
+/* ============ KODE RENDER — tidak perlu diubah ============ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const C = CONFIG;
+
+document.title = `${C.nama} — Portofolio`;
+$('#brand').textContent = C.nama;
+$('#status').textContent = C.status;
+$('#headline').textContent = C.headline;
+$('#sub').textContent = C.sub;
+$('#cv').href = C.cv;
+$('#lokasi').textContent = C.lokasi;
+$('#face').innerHTML = esc(C.inisial) + (C.foto ? `<img src="${esc(C.foto)}" alt="Foto ${esc(C.nama)}">` : '');
+$('#emailTxt').textContent = C.email;
+$('#copyr').textContent = `© ${new Date().getFullYear()} ${C.nama}`;
+
+$('#kontakLangsung').innerHTML = C.kontakLangsung.map(k =>
+  `<a class="contact-card" href="${esc(k.url)}" target="_blank" rel="noopener">
+    <small>${esc(k.platform)}</small>
+    <strong>${esc(k.info)}</strong>
+  </a>`
+).join('');
+
+$('#story').innerHTML = C.tentang.map(t => `<p>${esc(t)}</p>`).join('');
+$('#skills').innerHTML = C.keahlian.map(k => `<div><dt>${esc(k.grup)}</dt><dd>${esc(k.isi)}</dd></div>`).join('');
+$('#layanan').innerHTML = C.layanan.map(l => `<li><b>${esc(l.t)}</b><span>${esc(l.d)}</span></li>`).join('');
+
+$('#karyaList').innerHTML = C.karya.map(p => {
+  const art = p.gambar
+    ? `<img src="${esc(p.gambar)}" alt="Tampilan ${esc(p.judul)}">`
+    : `<div class="canvas">${p.blok.map(b => `<b class="${b[4] ? 'a' : ''}" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%"></b>`).join('')}</div>`;
+  return `<article class="case">
+    <a class="shot" href="${esc(p.detail)}" aria-label="Baca studi kasus ${esc(p.judul)}"><div class="chrome"><i></i><i></i><i></i></div>${art}</a>
+    <h3>${esc(p.judul)}</h3>
+    <dl class="facts">
+      <dt>Peran</dt><dd>${esc(p.peran)}</dd>
+      <dt>Tools</dt><dd>${esc(p.tools)}</dd>
+      <dt>Tantangan</dt><dd>${esc(p.tantangan)}</dd>
+      <dt>Solusi</dt><dd>${esc(p.solusi)}</dd>
+      <dt>Hasil</dt><dd class="hasil">${esc(p.hasil)}</dd>
+    </dl>
+    <div class="links"><a class="ln" href="${esc(p.detail)}">Baca studi kasus</a><a class="ln" href="${esc(p.demo)}">Lihat demo</a></div>
+  </article>`;
+}).join('');
+
+/* Render daftar sertifikasi dengan tombol pop-up */
+$('#certs').innerHTML = C.sertifikasi.map((s, idx) =>
+  `<li>
+    <div><b>${esc(s.nama)}</b><div class="m">${esc(s.penerbit)}</div></div>
+    <div class="r">
+      <div class="m">${esc(s.tahun)}</div>
+      <button type="button" class="ln" data-cert-idx="${idx}">Lihat sertifikat</button>
+    </div>
+  </li>`
+).join('');
+
+/* Logika Modal / Pop-up Sertifikat */
+const certModal = $('#certModal');
+const modalTitle = $('#modalTitle');
+const modalSub = $('#modalSub');
+const modalBody = $('#modalBody');
+const modalFoot = $('#modalFoot');
+
+$('#certs').onclick = e => {
+  const btn = e.target.closest('[data-cert-idx]');
+  if (!btn) return;
+  const s = C.sertifikasi[btn.dataset.certIdx];
+  modalTitle.textContent = s.nama;
+  modalSub.textContent = `${s.penerbit} • ${s.tahun}`;
+
+  if (s.file) {
+    const isPdf = s.file.toLowerCase().endsWith('.pdf');
+    modalBody.innerHTML = isPdf
+      ? `<iframe src="${esc(s.file)}" title="Sertifikat ${esc(s.nama)}"></iframe>`
+      : `<img src="${esc(s.file)}" alt="Sertifikat ${esc(s.nama)}" onerror="this.outerHTML='<div class=modal-empty><strong>File sertifikat belum ditemukan</strong>Pastikan file <code>${esc(s.file)}</code> berada di folder yang sama dengan index.html</div>'">`;
+  } else {
+    modalBody.innerHTML = `<div class="modal-empty"><strong>Belum ada lampiran file</strong>Isi nama file gambar atau PDF sertifikat pada bagian CONFIG.</div>`;
+  }
+
+  let footHtml = '';
+  if (s.file) footHtml += `<a class="btn sm" href="${esc(s.file)}" target="_blank" rel="noopener">Buka ukuran penuh</a>`;
+  if (s.url && s.url !== '#') footHtml += `<a class="btn sm pri" href="${esc(s.url)}" target="_blank" rel="noopener">Verifikasi kredensial</a>`;
+  modalFoot.innerHTML = footHtml;
+  modalFoot.style.display = footHtml ? 'flex' : 'none';
+
+  certModal.showModal();
+};
+
+$('#closeModal').onclick = () => certModal.close();
+certModal.onclick = e => { if (e.target === certModal) certModal.close(); };
+
+$('#notes').innerHTML = C.catatan.map(n =>
+  `<li><time>${esc(n.tgl)}</time><h3>${esc(n.judul)}</h3><p>${esc(n.isi)}</p><a class="ln" href="${esc(n.url)}">Baca catatan</a></li>`).join('');
+$('#sosial').innerHTML = C.sosial.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.nama)}</a></li>`).join('');
+
+/* ---- Tema gelap/terang ---- */
+const root = document.documentElement;
+function labelTema() { $('#modeLbl').textContent = root.dataset.theme === 'dark' ? 'Mode terang' : 'Mode gelap'; }
+$('#mode').onclick = () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('tema', root.dataset.theme); } catch (e) {}
+  labelTema();
+};
+labelTema();
+
+/* ---- Menu mobile ---- */
+const nav = $('#nav'), menu = $('#menu');
+menu.onclick = () => menu.setAttribute('aria-expanded', nav.classList.toggle('open'));
+nav.onclick = e => { if (e.target.tagName === 'A') { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); } };
+
+/* ---- Tandai menu aktif saat scroll ---- */
+const links = [...nav.querySelectorAll('a')];
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) links.forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id));
+}), {rootMargin: '-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
+
+/* ---- Salin email + form ---- */
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2200); }
+$('#copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(C.email); toast('Email disalin'); }
+  catch (e) { prompt('Salin email ini:', C.email); }
+};
+$('#form').onsubmit = e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  location.href = `mailto:${C.email}?subject=${encodeURIComponent('Halo dari ' + f.get('nama'))}&body=${encodeURIComponent(f.get('pesan'))}`;
+};
+</script>
+</body>
+</html>
