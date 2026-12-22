@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <title>Muhamad Rizki Sumarno — Portofolio</title>
 <meta name="description" content="Portofolio Muhamad Rizki Sumarno — Frontend Developer & pengamat pasar saham dengan fokus pada antarmuka web, analisa teknikal & transaksi, serta ekonomi makro dan mikro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('tema')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
@@ -215,7 +216,7 @@ footer a{text-decoration:none;color:var(--mute)}footer a:hover{color:var(--ink)}
  </div></section>
 
  <section id="karya" class="sec"><div class="wrap split">
-  <div><h2>Karya</h2><p class="sub">Beberapa proyek pilihan. Klik proyek untuk melihat detail & komponennya.</p></div>
+  <div><h2>Karya</h2><p class="sub">Beberapa proyek pilihan. Klik proyek untuk melihat detail &amp; komponennya.</p></div>
   <div id="karyaList"></div>
  </div></section>
 
@@ -243,10 +244,7 @@ footer a{text-decoration:none;color:var(--mute)}footer a:hover{color:var(--ink)}
   <div>
    <p class="big">Punya proyek atau lowongan yang cocok? Ceritakan singkat, saya balas dalam 1–2 hari kerja.</p>
    <button class="mail" id="copy" type="button" aria-label="Salin alamat email"><em id="emailTxt" style="font-style:normal"></em><span>Salin email</span></button>
-   
-   <!-- Info Kontak Langsung (WA, IG, TikTok) -->
    <div class="direct-contacts" id="kontakLangsung"></div>
-
    <form id="form">
     <label>Nama<input name="nama" required autocomplete="name"></label>
     <label>Pesan<textarea name="pesan" rows="4" required></textarea></label>
@@ -302,8 +300,8 @@ const CONFIG = {
   email: "muhamadrizkisumarno38@gmail.com",
   cv: "cv-muhamad-rizki-sumarno.pdf",
   status: "Terbuka untuk kerja penuh waktu & proyek freelance mulai bulan depan",
-  headline: "Saya Rizki, frontend developer yang membuat produk digital terasa mudah dipakai.",
-  sub: "Tiga tahun membangun antarmuka web yang cepat, rapi, dan ramah semua pengguna, dari ide di Figma sampai rilis di produksi.",
+  headline: "Saya Rizki, frontend developer dengan ketertarikan kuat di pasar modal dan ekonomi.",
+  sub: "Menggabungkan latar belakang IT dalam membangun antarmuka web yang cepat dan rapi dengan pengalaman satu tahun menganalisa saham—mulai dari teknikal, alur transaksi, hingga dinamika ekonomi makro dan mikro.",
 
   kontakLangsung: [
     { platform: "WhatsApp",  info: "+62 812-9249-2845", url: "https://wa.me/6281292492845" },
@@ -312,34 +310,35 @@ const CONFIG = {
   ],
 
   tentang: [
-    "Saya mulai dari desain grafis, lalu jatuh cinta pada sisi teknis: bagaimana sebuah tombol bisa terasa tepat karena kodenya benar. Sekarang saya bekerja di antara desainer dan engineer.",
-    "Cara kerja saya sederhana: pahami masalah pengguna dulu, rilis versi kecil lebih awal, lalu ukur. Saya senang dokumentasi yang jelas dan komunikasi yang tidak bertele-tele."
+    "Saya berangkat dari dunia IT dan desain antarmuka, di mana saya terbiasa memecahkan masalah lewat struktur kode yang bersih, cepat, dan mudah dipahami pengguna. Fokus saya adalah menjembatani kebutuhan produk dengan eksekusi teknis di sisi frontend.",
+    "Selain teknologi, dalam satu tahun terakhir saya juga aktif terjun di pasar saham. Kebiasaan membaca grafik untuk analisa teknikal, mencermati aktivitas transaksi, serta mengikuti sentimen ekonomi makro dan mikro melatih saya mengambil keputusan secara objektif dan berbasis data."
   ],
   keahlian: [
-    {grup: "Pengembangan", isi: "HTML, CSS, JavaScript, TypeScript, React, Next.js"},
-    {grup: "Desain",       isi: "Figma, sistem desain, prototyping, riset pengguna ringan"},
-    {grup: "Kualitas",     isi: "Aksesibilitas (WCAG), performa web, pengujian dengan Playwright"},
-    {grup: "Cara kerja",   isi: "Agile, code review, dokumentasi, kolaborasi lintas tim"}
+    { grup: "Pengembangan",    isi: "HTML, CSS, JavaScript, TypeScript, React, Next.js" },
+    { grup: "Desain",          isi: "Figma, sistem desain, prototyping, riset pengguna ringan" },
+    { grup: "Pasar & Analisa", isi: "Analisa teknikal, pembacaan transaksi & momentum, ekonomi makro & mikro" },
+    { grup: "Kualitas",        isi: "Aksesibilitas (WCAG), performa web, pengujian dengan Playwright" },
+    { grup: "Cara kerja",      isi: "Agile, code review, pengambilan keputusan berbasis data, dokumentasi" }
   ],
   layanan: [
-    {t: "Landing page & situs profil",  d: "Cepat dimuat, mudah dikelola, siap SEO dasar."},
-    {t: "Dashboard & aplikasi web",     d: "Antarmuka data yang jelas untuk tim operasional."},
-    {t: "Audit UI & aksesibilitas",     d: "Temuan terprioritas beserta rekomendasi perbaikan."}
+    { t: "Landing page & situs profil", d: "Cepat dimuat, mudah dikelola, siap SEO dasar." },
+    { t: "Dashboard & aplikasi web",    d: "Antarmuka data dan visualisasi yang jelas untuk tim operasional maupun kebutuhan finansial." },
+    { t: "Audit UI & aksesibilitas",    d: "Temuan terprioritas beserta rekomendasi perbaikan." }
   ],
 
   karya: [
     {
       judul: "Smart Home",
       peran: "Mikroprosesor & Mikrokontroler",
-      tools: "Yolo, Pyhthon, AI agent",
-      tantangan: "Budget Minim.",
-      solusi: "semoga ada budget yang lebih besar atau ada lobby an projek yang lebih prepare.",
-      hasil: "Smart Home yang bisa di kontrol melalui kamera atau cctv dengan hanya perintah yang di arahkan.",
+      tools: "YOLO, Python, AI Agent",
+      tantangan: "Keterbatasan anggaran dalam pengadaan perangkat keras dan komponen pendukung.",
+      solusi: "Mengoptimalkan pemilihan komponen berbiaya efisien untuk prototipe fungsional, serta membuka peluang pengembangan lebih matang dengan dukungan anggaran dan perencanaan yang lebih baik.",
+      hasil: "Prototipe smart home yang dapat dikontrol melalui kamera/CCTV berdasarkan perintah visual yang diarahkan.",
       komponen: [
-        { nama: "ESP 32 DevKit V1", desc: "Sebagai otak utama juga untuk menangkap sinyak nirkabel, jalur masuk 5v, dan penerjemah sinyal USB dari Komputer." },
-        { nama: "Servo", desc: "Untuk menggerakan komponen yang ada di smart home." },
-        { nama: "Buzzer", desc: "Mengubah sinyal listrik dari ESP 32 Menjadi Gelombang suara atau alarm." },
-        { nama: "Rellay", desc: "Sebagai Komponen arus listrik dari ESP 32" }
+        { nama: "ESP32 DevKit V1", desc: "Sebagai otak utama, penerima sinyal nirkabel, jalur daya masuk 5V, dan penerjemah sinyal USB dari komputer." },
+        { nama: "Servo",           desc: "Untuk menggerakkan komponen mekanis yang ada di dalam smart home." },
+        { nama: "Buzzer",          desc: "Mengubah sinyal listrik dari ESP32 menjadi gelombang suara atau alarm." },
+        { nama: "Relay",           desc: "Sebagai saklar elektronik pengatur arus listrik yang dikendalikan oleh ESP32." }
       ],
       repo: "#",
       demo: "#",
@@ -354,10 +353,10 @@ const CONFIG = {
       solusi: "Satu dasbor dengan filter tersimpan, grafik yang bisa dibaca tanpa legenda panjang, dan ekspor sekali klik.",
       hasil: "Waktu menyusun laporan mingguan turun dari 3 jam menjadi 15 menit.",
       komponen: [
-        { nama: "Kartu Metrik KPI", desc: "Ringkasan omzet, transaksi, dan persentase pertumbuhan harian vs bulan lalu." },
+        { nama: "Kartu Metrik KPI",       desc: "Ringkasan omzet, transaksi, dan persentase pertumbuhan harian vs bulan lalu." },
         { nama: "Grafik Interaktif (D3)", desc: "Line & bar chart responsif dengan tooltip detail saat kursor diarahkan." },
         { nama: "Panel Filter Tersimpan", desc: "Filter rentang tanggal, cabang, dan kategori produk yang tersimpan otomatis." },
-        { nama: "Tabel & Ekspor CSV", desc: "Sorting kolom cepat dan tombol unduh laporan mingguan sekali klik." }
+        { nama: "Tabel & Ekspor CSV",     desc: "Sorting kolom cepat dan tombol unduh laporan mingguan sekali klik." }
       ],
       repo: "#",
       demo: "#",
@@ -372,10 +371,10 @@ const CONFIG = {
       solusi: "Halaman ringan dengan gambar teroptimasi dan tombol pesan lewat WhatsApp di setiap bagian.",
       hasil: "Skor performa mobile naik dari 38 ke 94, pesanan online naik 2 kali lipat.",
       komponen: [
-        { nama: "Hero & CTA Cepat", desc: "Header ringan dengan foto produk terkompresi dan tombol pesan langsung." },
+        { nama: "Hero & CTA Cepat",        desc: "Header ringan dengan foto produk terkompresi dan tombol pesan langsung." },
         { nama: "Katalog Menu Filterable", desc: "Daftar varian kopi lengkap dengan harga, deskripsi rasa, dan kategori." },
-        { nama: "Tombol Order WhatsApp", desc: "Otomatis mengisi pesan pesanan (nama menu & jumlah) saat diklik." },
-        { nama: "Info Lokasi & Jam Buka", desc: "Kartu alamat ringkas, jam operasional, dan tautan navigasi ke Google Maps." }
+        { nama: "Tombol Order WhatsApp",   desc: "Otomatis mengisi pesan pesanan (nama menu & jumlah) saat diklik." },
+        { nama: "Info Lokasi & Jam Buka",  desc: "Kartu alamat ringkas, jam operasional, dan tautan navigasi ke Google Maps." }
       ],
       repo: "#",
       demo: "#",
@@ -395,7 +394,7 @@ const CONFIG = {
     },
     {
       nama: "Panitia PKKMB 2026",
-      penerbit: "Universitas Cendekia abditama",
+      penerbit: "Universitas Cendekia Abditama",
       tahun: "2026",
       file: "Panitia PKKMB 2026.jpeg",
       url: "#"
@@ -415,7 +414,7 @@ const CONFIG = {
       url: "https://www.dicoding.com/certificates/1RXYQW43KZVM"
     },
     {
-      nama: "Code Generation and Optimization Using IBM Granit",
+      nama: "Code Generation and Optimization Using IBM Granite",
       penerbit: "IBM",
       tahun: "2025",
       file: "sertifikat-5.pdf",
@@ -424,15 +423,15 @@ const CONFIG = {
   ],
 
   catatan: [
-    {judul: "Mengapa saya berhenti memakai modal untuk segalanya", isi: "Catatan tentang kapan dialog membantu pengguna dan kapan hanya memindahkan beban ke mereka.", tgl: "Mei 2026", url: "#"},
-    {judul: "Mengukur performa sebelum mengoptimasi", isi: "Tiga metrik yang saya cek lebih dulu, dan satu optimasi populer yang ternyata tidak perlu.", tgl: "Maret 2026", url: "#"},
-    {judul: "Pelajaran dari audit aksesibilitas pertama", isi: "Sebagian besar masalah ternyata ada pada label dan urutan fokus, bukan hal yang rumit.", tgl: "Januari 2026", url: "#"}
+    { judul: "Mengapa saya berhenti memakai modal untuk segalanya", isi: "Catatan tentang kapan dialog membantu pengguna dan kapan hanya memindahkan beban ke mereka.", tgl: "Mei 2026", url: "#" },
+    { judul: "Mengukur performa sebelum mengoptimasi", isi: "Tiga metrik yang saya cek lebih dulu, dan satu optimasi populer yang ternyata tidak perlu.", tgl: "Maret 2026", url: "#" },
+    { judul: "Pelajaran dari audit aksesibilitas pertama", isi: "Sebagian besar masalah ternyata ada pada label dan urutan fokus, bukan hal yang rumit.", tgl: "Januari 2026", url: "#" }
   ],
 
   sosial: [
-    {nama: "WhatsApp", url: "https://wa.me/6281292492845"},
-    {nama: "Instagram", url: "https://instagram.com/rizki.dev_"},
-    {nama: "TikTok", url: "https://tiktok.com/@kiieuphoriaa23"}
+    { nama: "WhatsApp",  url: "https://wa.me/6281292492845" },
+    { nama: "Instagram", url: "https://instagram.com/rizki.dev_" },
+    { nama: "TikTok",    url: "https://tiktok.com/@kiieuphoriaa23" }
   ]
 };
 
