@@ -76,7 +76,8 @@ a.ln:hover,button.ln:hover{color:var(--acc)}
 
 /* ===== KARYA ===== */
 .case+.case{margin-top:clamp(56px,8vw,96px);padding-top:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
-.shot{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surf);aspect-ratio:16/10;position:relative;margin-bottom:28px;text-decoration:none}
+.shot{display:block;width:100%;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surf);aspect-ratio:16/10;position:relative;margin-bottom:28px;text-decoration:none;cursor:pointer;padding:0;transition:border-color .2s,transform .2s}
+.shot:hover{border-color:var(--acc);transform:translateY(-2px)}
 .shot .chrome{height:30px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 12px}
 .shot .chrome i{width:9px;height:9px;border-radius:50%;background:var(--line)}
 .shot .canvas{position:absolute;inset:30px 0 0}
@@ -112,7 +113,7 @@ a.ln:hover,button.ln:hover{color:var(--acc)}
 .notes p{color:var(--mute);margin:8px 0 12px;max-width:34em}
 .notes time{font:500 .9rem var(--display);color:var(--mute)}
 
-/* ===== MODAL / POP-UP SERTIFIKAT ===== */
+/* ===== MODAL / POP-UP (SERTIFIKAT & PROJECT) ===== */
 dialog.cert-modal{border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);padding:0;max-width:860px;width:calc(100% - 32px);margin:auto;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 dialog.cert-modal::backdrop{background:rgba(10,14,22,.72);backdrop-filter:blur(6px)}
 .modal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-bottom:1px solid var(--line);background:var(--surf)}
@@ -121,11 +122,24 @@ dialog.cert-modal::backdrop{background:rgba(10,14,22,.72);backdrop-filter:blur(6
 .modal-close{font:700 .95rem var(--display);padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:.2s}
 .modal-close:hover{border-color:var(--acc);color:var(--acc)}
 .modal-body{padding:20px;display:grid;place-items:center;background:var(--paper);max-height:76vh;overflow:auto}
+.modal-body.proj{display:block;padding:24px}
 .modal-body img{border-radius:10px;border:1px solid var(--line);max-height:68vh;width:auto;object-fit:contain}
 .modal-body iframe{width:100%;height:68vh;border:1px solid var(--line);border-radius:10px;background:#fff}
 .modal-empty{text-align:center;padding:48px 20px;font-family:var(--display);color:var(--mute)}
 .modal-empty strong{display:block;color:var(--ink);font-size:1.1rem;margin-bottom:6px}
-.modal-foot{display:flex;justify-content:flex-end;gap:12px;padding:14px 22px;border-top:1px solid var(--line);background:var(--surf)}
+.modal-foot{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:12px;padding:14px 22px;border-top:1px solid var(--line);background:var(--surf)}
+
+/* Detail isi modal project */
+.proj-shot{margin-bottom:22px;cursor:default;pointer-events:none}
+.proj-shot:hover{transform:none;border-color:var(--line)}
+.proj-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.proj-tags span{font:600 .85rem var(--display);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surf)}
+.proj-sec{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.proj-sec h4{font:700 1.05rem var(--display);margin-bottom:12px}
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.comp-card{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surf)}
+.comp-card b{display:block;font:700 .98rem var(--display);margin-bottom:4px;color:var(--ink)}
+.comp-card p{font-size:.95rem;line-height:1.45;color:var(--mute)}
 
 /* ===== KONTAK ===== */
 .big{font:700 clamp(1.5rem,3vw,2.2rem)/1.25 var(--display);letter-spacing:-.02em;max-width:20em}
@@ -202,7 +216,7 @@ footer a{text-decoration:none;color:var(--mute)}footer a:hover{color:var(--ink)}
  </div></section>
 
  <section id="karya" class="sec"><div class="wrap split">
-  <div><h2>Karya</h2><p class="sub">Beberapa proyek pilihan, dengan cerita di balik keputusannya.</p></div>
+  <div><h2>Karya</h2><p class="sub">Beberapa proyek pilihan. Klik proyek untuk melihat detail & komponennya.</p></div>
   <div id="karyaList"></div>
  </div></section>
 
@@ -262,6 +276,19 @@ footer a{text-decoration:none;color:var(--mute)}footer a:hover{color:var(--ink)}
  <div class="modal-foot" id="modalFoot"></div>
 </dialog>
 
+<!-- POP-UP DETAIL PROJECT -->
+<dialog class="cert-modal" id="projModal" aria-labelledby="projTitle">
+ <div class="modal-head">
+  <div>
+   <h3 id="projTitle">Judul Proyek</h3>
+   <p id="projSub">Peran</p>
+  </div>
+  <button class="modal-close" id="closeProjModal" type="button">Tutup ✕</button>
+ </div>
+ <div class="modal-body proj" id="projBody"></div>
+ <div class="modal-foot" id="projFoot"></div>
+</dialog>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -302,27 +329,60 @@ const CONFIG = {
   ],
 
   karya: [
-    {judul: "Aplikasi Pemesanan Klinik",
-     peran: "Frontend Developer & desainer UI", tools: "React, TypeScript, Figma, Playwright",
-     tantangan: "Pasien kesulitan membuat janji; 40% pemesanan berhenti di tengah alur.",
-     solusi: "Alur pemesanan dipangkas dari 6 ke 3 langkah, dengan pilihan jadwal yang jelas dan validasi langsung.",
-     hasil: "Pemesanan selesai naik dari 60% ke 83% dalam dua bulan.",
-     detail: "#", demo: "#", gambar: "",
-     blok: [[6,10,40,8,1],[6,24,88,10],[6,40,42,38],[52,40,42,38],[6,84,30,8,1]]},
-    {judul: "Dasbor Analitik Penjualan",
-     peran: "Frontend Developer", tools: "Next.js, D3, Tailwind CSS",
-     tantangan: "Tim sales membuka lima spreadsheet berbeda untuk melihat performa harian.",
-     solusi: "Satu dasbor dengan filter tersimpan, grafik yang bisa dibaca tanpa legenda panjang, dan ekspor sekali klik.",
-     hasil: "Waktu menyusun laporan mingguan turun dari 3 jam menjadi 15 menit.",
-     detail: "#", demo: "#", gambar: "",
-     blok: [[6,10,26,22,1],[37,10,26,22],[68,10,26,22],[6,38,88,50],[6,92,50,5]]},
-    {judul: "Redesain Situs UMKM Kopi",
-     peran: "Desainer & developer (freelance)", tools: "Figma, Astro, CSS",
-     tantangan: "Situs lama lambat di HP dan pelanggan tidak menemukan cara memesan.",
-     solusi: "Halaman ringan dengan gambar teroptimasi dan tombol pesan lewat WhatsApp di setiap bagian.",
-     hasil: "Skor performa mobile naik dari 38 ke 94, pesanan online naik 2 kali lipat.",
-     detail: "#", demo: "#", gambar: "",
-     blok: [[6,10,88,34,1],[6,50,28,40],[36,50,28,40],[66,50,28,40]]}
+    {
+      judul: "Smart Home",
+      peran: "Mikroprosesor & Mikrokontroler",
+      tools: "Yolo, Pyhthon, AI agent",
+      tantangan: "Budget Minim.",
+      solusi: "Alur pemesanan dipangkas dari 6 ke 3 langkah, dengan pilihan jadwal yang jelas dan validasi langsung.",
+      hasil: "Smart Home yang bisa di kontrol melalui kamera atau cctv dengan hanya perintah yang di arahkan.",
+      komponen: [
+        { nama: "ESP 32 DevKit V1", desc: "Sebagai otak utama juga untuk menangkap sinyak nirkabel, jalur masuk 5v, dan penerjemah sinyal USB dari Komputer." },
+        { nama: "Servo", desc: "Untuk menggerakan komponen yang ada di smart home." },
+        { nama: "Buzzer", desc: "Mengubah sinyal listrik dari ESP 32 Menjadi Gelombang suara atau alarm." },
+        { nama: "Rellays", desc: "Sebagai Komponen arus listrik dari ESP 32" }
+      ],
+      repo: "#",
+      demo: "#",
+      gambar: "Smart Home.jpeg",
+      blok: [[6,10,40,8,1],[6,24,88,10],[6,40,42,38],[52,40,42,38],[6,84,30,8,1]]
+    },
+    {
+      judul: "Dasbor Analitik Penjualan",
+      peran: "Frontend Developer",
+      tools: "Next.js, D3, Tailwind CSS",
+      tantangan: "Tim sales membuka lima spreadsheet berbeda untuk melihat performa harian.",
+      solusi: "Satu dasbor dengan filter tersimpan, grafik yang bisa dibaca tanpa legenda panjang, dan ekspor sekali klik.",
+      hasil: "Waktu menyusun laporan mingguan turun dari 3 jam menjadi 15 menit.",
+      komponen: [
+        { nama: "Kartu Metrik KPI", desc: "Ringkasan omzet, transaksi, dan persentase pertumbuhan harian vs bulan lalu." },
+        { nama: "Grafik Interaktif (D3)", desc: "Line & bar chart responsif dengan tooltip detail saat kursor diarahkan." },
+        { nama: "Panel Filter Tersimpan", desc: "Filter rentang tanggal, cabang, dan kategori produk yang tersimpan otomatis." },
+        { nama: "Tabel & Ekspor CSV", desc: "Sorting kolom cepat dan tombol unduh laporan mingguan sekali klik." }
+      ],
+      repo: "#",
+      demo: "#",
+      gambar: "",
+      blok: [[6,10,26,22,1],[37,10,26,22],[68,10,26,22],[6,38,88,50],[6,92,50,5]]
+    },
+    {
+      judul: "Redesain Situs UMKM Kopi",
+      peran: "Desainer & developer (freelance)",
+      tools: "Figma, Astro, CSS",
+      tantangan: "Situs lama lambat di HP dan pelanggan tidak menemukan cara memesan.",
+      solusi: "Halaman ringan dengan gambar teroptimasi dan tombol pesan lewat WhatsApp di setiap bagian.",
+      hasil: "Skor performa mobile naik dari 38 ke 94, pesanan online naik 2 kali lipat.",
+      komponen: [
+        { nama: "Hero & CTA Cepat", desc: "Header ringan dengan foto produk terkompresi dan tombol pesan langsung." },
+        { nama: "Katalog Menu Filterable", desc: "Daftar varian kopi lengkap dengan harga, deskripsi rasa, dan kategori." },
+        { nama: "Tombol Order WhatsApp", desc: "Otomatis mengisi pesan pesanan (nama menu & jumlah) saat diklik." },
+        { nama: "Info Lokasi & Jam Buka", desc: "Kartu alamat ringkas, jam operasional, dan tautan navigasi ke Google Maps." }
+      ],
+      repo: "#",
+      demo: "#",
+      gambar: "",
+      blok: [[6,10,88,34,1],[6,50,28,40],[36,50,28,40],[66,50,28,40]]
+    }
   ],
 
   /* 5 SLOT SERTIFIKAT — taruh file .jpg/.png/.pdf sejajar index.html */
@@ -404,12 +464,18 @@ $('#story').innerHTML = C.tentang.map(t => `<p>${esc(t)}</p>`).join('');
 $('#skills').innerHTML = C.keahlian.map(k => `<div><dt>${esc(k.grup)}</dt><dd>${esc(k.isi)}</dd></div>`).join('');
 $('#layanan').innerHTML = C.layanan.map(l => `<li><b>${esc(l.t)}</b><span>${esc(l.d)}</span></li>`).join('');
 
-$('#karyaList').innerHTML = C.karya.map(p => {
-  const art = p.gambar
+function renderShotArt(p) {
+  return p.gambar
     ? `<img src="${esc(p.gambar)}" alt="Tampilan ${esc(p.judul)}">`
     : `<div class="canvas">${p.blok.map(b => `<b class="${b[4] ? 'a' : ''}" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%"></b>`).join('')}</div>`;
-  return `<article class="case">
-    <a class="shot" href="${esc(p.detail)}" aria-label="Baca studi kasus ${esc(p.judul)}"><div class="chrome"><i></i><i></i><i></i></div>${art}</a>
+}
+
+/* Render daftar karya — bisa diklik untuk buka pop-up studi kasus */
+$('#karyaList').innerHTML = C.karya.map((p, idx) =>
+  `<article class="case">
+    <button type="button" class="shot" data-proj-idx="${idx}" aria-label="Buka detail proyek ${esc(p.judul)}">
+      <div class="chrome"><i></i><i></i><i></i></div>${renderShotArt(p)}
+    </button>
     <h3>${esc(p.judul)}</h3>
     <dl class="facts">
       <dt>Peran</dt><dd>${esc(p.peran)}</dd>
@@ -418,9 +484,54 @@ $('#karyaList').innerHTML = C.karya.map(p => {
       <dt>Solusi</dt><dd>${esc(p.solusi)}</dd>
       <dt>Hasil</dt><dd class="hasil">${esc(p.hasil)}</dd>
     </dl>
-    <div class="links"><a class="ln" href="${esc(p.detail)}">Baca studi kasus</a><a class="ln" href="${esc(p.demo)}">Lihat demo</a></div>
-  </article>`;
-}).join('');
+    <div class="links">
+      <button type="button" class="ln" data-proj-idx="${idx}">Lihat detail &amp; komponen</button>
+      ${p.demo && p.demo !== '#' ? `<a class="ln" href="${esc(p.demo)}" target="_blank" rel="noopener">Lihat demo</a>` : ''}
+    </div>
+  </article>`
+).join('');
+
+/* Logika Modal / Pop-up Project */
+const projModal = $('#projModal');
+const projTitle = $('#projTitle');
+const projSub = $('#projSub');
+const projBody = $('#projBody');
+const projFoot = $('#projFoot');
+
+$('#karyaList').onclick = e => {
+  const trigger = e.target.closest('[data-proj-idx]');
+  if (!trigger) return;
+  const p = C.karya[trigger.dataset.projIdx];
+  projTitle.textContent = p.judul;
+  projSub.textContent = p.peran;
+
+  const tags = p.tools.split(',').map(t => `<span>${esc(t.trim())}</span>`).join('');
+  const comps = (p.komponen || []).map(k =>
+    `<div class="comp-card"><b>${esc(k.nama)}</b><p>${esc(k.desc)}</p></div>`
+  ).join('');
+
+  projBody.innerHTML = `
+    <div class="shot proj-shot"><div class="chrome"><i></i><i></i><i></i></div>${renderShotArt(p)}</div>
+    <div class="proj-tags">${tags}</div>
+    <dl class="facts" style="margin-top:0">
+      <dt>Tantangan</dt><dd>${esc(p.tantangan)}</dd>
+      <dt>Solusi</dt><dd>${esc(p.solusi)}</dd>
+      <dt>Hasil</dt><dd class="hasil">${esc(p.hasil)}</dd>
+    </dl>
+    ${comps ? `<div class="proj-sec"><h4>Komponen di Dalam Proyek</h4><div class="comp-grid">${comps}</div></div>` : ''}
+  `;
+
+  let footHtml = '';
+  if (p.repo && p.repo !== '#') footHtml += `<a class="btn sm" href="${esc(p.repo)}" target="_blank" rel="noopener">Lihat kode</a>`;
+  if (p.demo && p.demo !== '#') footHtml += `<a class="btn sm pri" href="${esc(p.demo)}" target="_blank" rel="noopener">Lihat demo</a>`;
+  projFoot.innerHTML = footHtml;
+  projFoot.style.display = footHtml ? 'flex' : 'none';
+
+  projModal.showModal();
+};
+
+$('#closeProjModal').onclick = () => projModal.close();
+projModal.onclick = e => { if (e.target === projModal) projModal.close(); };
 
 /* Render daftar sertifikasi dengan tombol pop-up */
 $('#certs').innerHTML = C.sertifikasi.map((s, idx) =>
